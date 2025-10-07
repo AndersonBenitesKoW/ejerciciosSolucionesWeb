@@ -15,6 +15,7 @@ export const routes: Routes = [
   { path: 'hero', redirectTo: '', pathMatch: 'full' },
   { path: 'dragonball', loadComponent: () => import('./pages/dragonball/dragonball-page.component').then(m => m.DragonballPageComponent) },
   { path: 'usuarios', loadComponent: () => import('./pages/usuarios/usuarios').then(m => m.Usuarios) },
+  { path: 'productos-usuarios', loadComponent: () => import('./pages/productos-usuarios/productos-usuarios').then(m => m.ProductosUsuarios) },
   { path: 'prueba', loadComponent: () => import('./pages/prueba.component/prueba.component').then(m => m.PruebaComponent) },
   { path: '**', redirectTo: '' }
 ];
