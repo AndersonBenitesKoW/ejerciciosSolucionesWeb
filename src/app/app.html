@@ -1,0 +1,43 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">Angularsito</a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link"
+             routerLink="/"
+             routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }">Hero</a>
+        </li>
+        <li class="nav-item"><a class="nav-link" routerLink="/interes" routerLinkActive="active">Interés</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/valor-futuro" routerLinkActive="active">Valor Futuro</a></li>
+        <li class="nav-item"> <a class="nav-link" routerLink="/dragonball" routerLinkActive="active">DragonBall</a>    </li>
+          <li class="nav-item"> <a class="nav-link" routerLink="/notas" routerLinkActive="active">notas</a>    </li>
+          <li class="nav-item"><a class="nav-link" routerLink="/personas" routerLinkActive="active">Personas</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/salario" routerLinkActive="active">Salario</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/mezcla-leche" routerLinkActive="active">Mezcla Leche</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/mezcla-chocolate" routerLinkActive="active">Mezcla Chocolate</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/mezcla-oro" routerLinkActive="active">Mezcla Oro</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/prueba" routerLinkActive="active">Prueba</a></li>
+       
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<app-navbar> work  mavbar</app-navbar>
+<app-mezcla-chocolate> work mezcla chocolate</app-mezcla-chocolate>
+<br>
+
+
+<section class= "mx-5 mt-2">
+<router-outlet></router-outlet>  
+
+</section>

@@ -1,0 +1,51 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header bg-info text-white">
+          <h2 class="card-title mb-0">Calculadora de Mezcla de Leche</h2>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="calcular()">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="precioVaca" class="form-label">Precio Leche Vaca (€/L)</label>
+                <input type="number" step="0.01" class="form-control" id="precioVaca" [(ngModel)]="precioVaca" name="precioVaca" required />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="precioOveja" class="form-label">Precio Leche Oveja (€/L)</label>
+                <input type="number" step="0.01" class="form-control" id="precioOveja" [(ngModel)]="precioOveja" name="precioOveja" required />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="totalLitros" class="form-label">Total Litros</label>
+                <input type="number" class="form-control" id="totalLitros" [(ngModel)]="totalLitros" name="totalLitros" required />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="precioMedio" class="form-label">Precio Medio (€/L)</label>
+                <input type="number" step="0.01" class="form-control" id="precioMedio" [(ngModel)]="precioMedio" name="precioMedio" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-info w-100">Calcular Mezcla</button>
+          </form>
+
+          <div *ngIf="calculado" class="mt-4">
+            <h3>Resultados</h3>
+            <div class="alert alert-success">
+              <p><strong>Litros de leche de vaca:</strong> {{ litrosVaca | number:'1.2-2' }}</p>
+              <p><strong>Litros de leche de oveja:</strong> {{ litrosOveja | number:'1.2-2' }}</p>
+            </div>
+
+            <h4>Cálculos Paso a Paso</h4>
+            <ol class="list-group list-group-numbered">
+              <li *ngFor="let paso of pasos" class="list-group-item">{{ paso }}</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

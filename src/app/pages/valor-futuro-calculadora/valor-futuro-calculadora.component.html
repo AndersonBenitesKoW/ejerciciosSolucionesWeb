@@ -1,0 +1,61 @@
+<div class="container my-4">
+  <h2 class="mb-3">Propuesto 6: Valor Futuro (Vf)</h2>
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label">Capital (Va)</label>
+      <input class="form-control" type="number" min="0" step="0.01"
+             [ngModel]="capital()" (ngModelChange)="capital.set($event)">
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Tasa anual (i)</label>
+      <input class="form-control" type="number" min="0" step="0.01"
+             placeholder="Ej: 12 ó 0.12"
+             [ngModel]="tasa()" (ngModelChange)="tasa.set($event)">
+      <div class="form-text">Ingresa % o decimal (12 ⇢ 12%)</div>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Tiempo (t) en años</label>
+      <input class="form-control" type="number" min="0" step="1"
+             [ngModel]="tiempo()" (ngModelChange)="tiempo.set($event)">
+      <div class="form-text">Si t &gt; 6 ⇒ interés compuesto</div>
+    </div>
+  </div>
+
+  <div class="mt-4 d-flex gap-2">
+    <button class="btn btn-primary" [disabled]="valorFuturo() === null">Calcular</button>
+    <button class="btn btn-outline-secondary" (click)="limpiar()">Limpiar</button>
+  </div>
+
+  <div class="mt-4" *ngIf="valorFuturo() !== null">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Resultado</h5>
+        <p class="mb-1">
+          <strong>Tipo de cálculo:</strong>
+          <span class="badge text-bg-info">
+            {{ tipoCalculo() === 'compuesto' ? 'Interés compuesto' : 'Interés simple' }}
+          </span>
+        </p>
+        <p class="mb-1"><strong>Interés (I):</strong> {{ interes() | number:'1.2-2' }}</p>
+        <p class="mb-0"><strong>Valor Futuro (Vf = Va + I):</strong> {{ valorFuturo() | number:'1.2-2' }}</p>
+      </div>
+    </div>
+
+   <div class="alert alert-light border mt-3">
+  <p class="mb-1"><strong>Fórmulas:</strong></p>
+  <ul class="mb-0">
+    <li *ngIf="tipoCalculo() === 'compuesto'">
+      I = Va · ((1 + i)<sup>t</sup> − 1)
+    </li>
+    <li *ngIf="tipoCalculo() === 'simple'">
+      I = Va · i · t
+    </li>
+    <li>Vf = Va + I</li>
+  </ul>
+</div>
+
+  </div>
+</div>

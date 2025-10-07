@@ -1,0 +1,95 @@
+<p>prueba.component works!</p>
+<button (click)="consoleLog()">Probar console.log</button>
+<section>
+
+    <p> Aqui iran las pruebas de typescryt</p>
+    <p> {{message}}</p>
+    <br>
+    <p>Unikey: {{unikey.toString()}}</p>
+    <p>Valor del objeto: {{object[this.unikey]}}</p>
+
+
+
+</section>
+        <br>
+<!-- *ngIf básico -->
+<div *ngIf="isLoggedIn">Bienvenido 👋</div>
+
+<!-- *ngIf con else -->
+<div *ngIf="user; else noUserTpl">
+  Hola, {{ user?.nombre }}
+</div>
+<ng-template #noUserTpl>
+  <p>Inicia sesión para continuar.</p>
+</ng-template>
+
+<!-- *ngIf con then/else explícitos -->
+<ng-container *ngIf="cargando; then cargandoTpl; else listoTpl"></ng-container>
+<ng-template #cargandoTpl>Cargando...</ng-template>
+<ng-template #listoTpl>Listo ✅</ng-template>
+
+<!-- *ngIf usando alias 'as' -->
+<div *ngIf="getPerfil() as perfil; else sinPerfil">
+  Perfil: {{ perfil.nombre }}
+</div>
+<ng-template #sinPerfil>Sin perfil</ng-template>
+
+<hr>
+
+<!-- *ngFor básico -->
+<ul>
+  <li *ngFor="let p of productos">{{ p.nombre }} - S/ {{ p.precio }}</li>
+</ul>
+
+<!-- *ngFor con index/even/first/last -->
+<ul>
+  <li *ngFor="let p of productos; let i = index; let par = even; let primero = first; let ultimo = last">
+    #{{ i }} | {{ p.nombre }}
+    <span *ngIf="par"> (par)</span>
+    <span *ngIf="primero"> [primero]</span>
+    <span *ngIf="ultimo"> [último]</span>
+  </li>
+</ul>
+
+<!-- *ngFor con trackBy -->
+<ul>
+  <li *ngFor="let p of productos; trackBy: trackById">
+    {{ p.id }} - {{ p.nombre }}
+  </li>
+</ul>
+
+<!-- *ngIf + *ngFor combinados -->
+<ng-container *ngIf="productos && productos.length > 0; else sinProductos">
+  <h3>Cantidad de Productos ({{ productos?.length }})</h3>
+  <ul>
+    <li *ngFor="let p of productos">{{ p.nombre }}</li>
+  </ul>
+</ng-container>
+<ng-template #sinProductos>
+  <p>No hay productos.</p>
+</ng-template>
+
+<!-- *ngFor sin añadir nodos extra (ng-container) -->
+<ng-container *ngFor="let cat of categorias">
+  <h4>{{ cat.nombre }}</h4>
+  <ul>
+    <li *ngFor="let item of cat.items">{{ item }}</li>
+  </ul>
+</ng-container>
+
+<u>       
+  <li *ngFor=" let p of productos;
+      let i = index;  
+      let c = count;  
+      let f = first;  
+      let l = last;    
+      let e = even;   
+      let o = odd    
+">
+  #{{ i+1 }}/{{ c }} — {{ p.nombre }}
+  <span *ngIf="f">[primero]</span>
+  <span *ngIf="l">[último]</span>
+  <span *ngIf="e">(par)</span>
+  <span *ngIf="o">(impar)</span>
+</li>
+</u>

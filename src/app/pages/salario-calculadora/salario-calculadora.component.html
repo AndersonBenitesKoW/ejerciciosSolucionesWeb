@@ -1,0 +1,38 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header bg-success text-white">
+          <h2 class="card-title mb-0">Calculadora de Salario Neto</h2>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="calcular()">
+            <div class="mb-3">
+              <label for="nh" class="form-label">Número de Horas Trabajadas (NH)</label>
+              <input type="number" class="form-control" id="nh" placeholder="Ingrese horas trabajadas"
+                     [(ngModel)]="nh" name="nh" required />
+            </div>
+
+            <div class="mb-3">
+              <label for="tn" class="form-label">Tarifa Normal (TN)</label>
+              <input type="number" class="form-control" id="tn" placeholder="Ingrese tarifa normal"
+                     [(ngModel)]="tn" name="tn" required />
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">Calcular Salario</button>
+          </form>
+
+          <div *ngIf="calculado" class="mt-4">
+            <h3>Resultados</h3>
+            <ul class="list-group">
+              <li class="list-group-item">Horas trabajadas: {{ nh }}</li>
+              <li class="list-group-item">Tarifa normal: {{ tn }}</li>
+              <li class="list-group-item">Salario neto: {{ salarioNeto | number:'1.2-2' }}</li>
+              <li *ngIf="nh > 40" class="list-group-item list-group-item-warning">Incluye horas extras con 50% adicional.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

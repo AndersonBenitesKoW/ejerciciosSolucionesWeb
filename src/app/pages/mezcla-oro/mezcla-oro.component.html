@@ -1,0 +1,51 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header bg-warning text-dark">
+          <h2 class="card-title mb-0">Calculadora de Mezcla de Oro</h2>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="calcular()">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="pureza1" class="form-label">Pureza Lingote 1 (%)</label>
+                <input type="number" class="form-control" id="pureza1" [(ngModel)]="pureza1" name="pureza1" required />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="pureza2" class="form-label">Pureza Lingote 2 (%)</label>
+                <input type="number" class="form-control" id="pureza2" [(ngModel)]="pureza2" name="pureza2" required />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="totalKg" class="form-label">Total Kilogramos</label>
+                <input type="number" class="form-control" id="totalKg" [(ngModel)]="totalKg" name="totalKg" required />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="purezaDeseada" class="form-label">Pureza Deseada (%)</label>
+                <input type="number" class="form-control" id="purezaDeseada" [(ngModel)]="purezaDeseada" name="purezaDeseada" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-warning w-100">Calcular Mezcla</button>
+          </form>
+
+          <div *ngIf="calculado" class="mt-4">
+            <h3>Resultados</h3>
+            <div class="alert alert-warning">
+              <p><strong>Kilogramos Lingote 1:</strong> {{ kgLingote1 | number:'1.2-2' }} kg</p>
+              <p><strong>Kilogramos Lingote 2:</strong> {{ kgLingote2 | number:'1.2-2' }} kg</p>
+            </div>
+
+            <h4>Cálculos Paso a Paso</h4>
+            <ol class="list-group list-group-numbered">
+              <li *ngFor="let paso of pasos" class="list-group-item">{{ paso }}</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

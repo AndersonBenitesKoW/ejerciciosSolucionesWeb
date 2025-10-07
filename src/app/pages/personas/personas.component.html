@@ -1,0 +1,39 @@
+<div class="container">
+  <h2>Promedio del estudiante</h2>
+
+  <form class="form" (ngSubmit)="operar()">
+    <div>
+      <label>INGRESE SU NOMBRE</label><br>
+      <input type="text" />
+    </div>
+
+    <br>
+
+    <div>
+      <label>Ingrese su primera nota</label><br>
+      <input type="number" placeholder="ingrese su primera nota"
+             [(ngModel)]="nota1" name="nota1" />
+    </div>
+
+    <div>
+      <label>Ingrese su segunda nota</label><br>
+      <input type="number" placeholder="ingrese su segunda nota"
+             [(ngModel)]="nota2" name="nota2" />
+    </div>
+
+    <button type="submit" class="enviar">Calcular</button>
+  </form>
+
+  <br>
+  <p>Resultados</p>
+  <p>su primera nota fue {{ nota1 }}</p>
+  <p>su segunda nota fue {{ nota2 }}</p>
+  <p>su Promedio es {{ prom }}</p>
+
+  <div *ngIf="prom >= 11; else mensaje">
+    <p>{{cond1}}</p>
+  </div>
+  <ng-template #mensaje>
+    <p>{{cond2}}</p>
+  </ng-template>
+</div>
