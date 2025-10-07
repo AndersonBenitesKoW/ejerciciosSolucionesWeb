@@ -2,6 +2,7 @@
 import { Routes } from '@angular/router';
 import { HeroPageComponent } from './pages/hero/hero-page.component';
 
+
 export const routes: Routes = [
   { path: '', component: HeroPageComponent, pathMatch: 'full' }, // raíz en "/"
   { path: 'interes', loadComponent: () => import('./pages/interes-calculadora/interes-calculadora.component').then(m => m.InteresCalculadoraComponent) },
@@ -13,6 +14,7 @@ export const routes: Routes = [
   { path: 'mezcla-oro', loadComponent: () => import('./pages/mezcla-oro/mezcla-oro.component').then(m => m.MezclaOroComponent) },
   { path: 'hero', redirectTo: '', pathMatch: 'full' },
   { path: 'dragonball', loadComponent: () => import('./pages/dragonball/dragonball-page.component').then(m => m.DragonballPageComponent) },
+  { path: 'usuarios', loadComponent: () => import('./pages/usuarios/usuarios').then(m => m.Usuarios) },
   { path: 'prueba', loadComponent: () => import('./pages/prueba.component/prueba.component').then(m => m.PruebaComponent) },
   { path: '**', redirectTo: '' }
 ];

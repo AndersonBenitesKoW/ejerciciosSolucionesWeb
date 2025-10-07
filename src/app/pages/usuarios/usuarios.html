@@ -1,0 +1,58 @@
+<div class="container mt-5">
+  <h1 class="mb-4">Gestión de Usuarios</h1>
+
+  <!-- Formulario para agregar usuario -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <h5>Agregar Nuevo Usuario</h5>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="agregarUsuario()" #usuarioForm="ngForm">
+        <div class="row">
+          <div class="col-md-5">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="nombre" [(ngModel)]="nuevoUsuario.nombre" name="nombre" required>
+          </div>
+          <div class="col-md-5">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" [(ngModel)]="nuevoUsuario.email" name="email" required>
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100" [disabled]="!usuarioForm.form.valid">Agregar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lista de usuarios -->
+  <div class="card">
+    <div class="card-header">
+      <h5>Lista de Usuarios</h5>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let usuario of usuarios">
+              <td>{{ usuario.id }}</td>
+              <td>{{ usuario.nombre }}</td>
+              <td>{{ usuario.email }}</td>
+              <td>
+                <button class="btn btn-danger btn-sm" (click)="eliminarUsuario(usuario.id)">Eliminar</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
